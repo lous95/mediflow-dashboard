@@ -1,0 +1,23 @@
+<div class="card mb-2 shadow-sm">
+  <div class="card-body d-flex align-items-start">
+    <input 
+      type="checkbox"
+      class="form-check-input me-2 mt-1"
+      [checked]="selected"
+      (change)="toggleSelection.emit(patient.id)"
+    />
+
+    <div class="flex-grow-1">
+      <h5 class="card-title">{{ patient.name }} ({{ patient.mrn }})</h5>
+      <p>Status: <span class="badge" [ngClass]="'status-' + patient.status">{{ patient.status }}</span></p>
+      <p>Priority: <span class="badge bg-warning">{{ patient.priority }}</span></p>
+      <p>Department: {{ patient.department }}</p>
+      <p>Doctor: {{ patient.doctor.name }}</p>
+    </div>
+
+    <a [routerLink]="['/patients', patient.id, 'edit']"
+       class="btn btn-sm btn-outline-primary ms-2">
+      Edit
+    </a>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="card shadow-sm">
+  <div class="card-header text-white" [attr.data-department]="department">
+    {{ department }} <span class="badge bg-light text-dark ms-2">{{ patientCount }}</span>
+  </div>
+  <div class="card-body p-0">
+    <cdk-virtual-scroll-viewport
+      itemSize="120"
+      class="viewport"
+      (scrolledIndexChange)="loadMore()">
+      <div *cdkVirtualFor="let patient of patients()">
+        <app-patient-card [patient]="patient"
+                          [selected]="selectedIds.includes(patient.id)"
+                          (toggleSelection)="onToggleSelection($event)">
+        </app-patient-card>
+      </div>
+    </cdk-virtual-scroll-viewport>
+  </div>
+</div>
